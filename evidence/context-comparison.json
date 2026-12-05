@@ -1,0 +1,27 @@
+{
+  "question": "Входят ли индивидуальные консультации в стандартную программу и как запросить консультацию? Сохрани условия из пунктов 4–5 и дай ссылку [Источник](documents/public_service.json#4).",
+  "private_documents_used": false,
+  "method": "По одному последовательному вызову на вариант. Время клиентское, включает сеть; выводы о скорости по одной паре не обобщаются. checks — лексическая проверка, нужен просмотр ответа.",
+  "rows": [
+    {
+      "variant": "full",
+      "context_chars": 1260,
+      "elapsed_seconds": null,
+      "usage": null,
+      "answer": null,
+      "checks": null,
+      "status": "not_configured",
+      "reason": "OPENAI_API_KEY и/или OPENAI_MODEL не заданы. Вызова сервиса не было; метрики и качество ответа не измерены."
+    },
+    {
+      "variant": "selected",
+      "context_chars": 658,
+      "elapsed_seconds": null,
+      "usage": null,
+      "answer": null,
+      "checks": null,
+      "status": "not_configured",
+      "reason": "OPENAI_API_KEY и/или OPENAI_MODEL не заданы. Вызова сервиса не было; метрики и качество ответа не измерены."
+    }
+  ]
+}

@@ -1,0 +1,903 @@
+{
+  "notice": "Все закрытые результаты заранее заданы и подписаны как тестовые ответы заглушки. Публичный API подменён тестовой функцией. Реальных вызовов моделей здесь нет.",
+  "created_at": "2026-12-05T20:08:28.152234+03:00",
+  "scenarios": [
+    {
+      "scenario": "Положительный исход и подтверждение",
+      "closed_test_mode": "positive",
+      "turns": [
+        {
+          "message": "Узнай, какие консультации у меня включены, и если есть, помоги составить запрос",
+          "consent": [
+            {
+              "prompt": "Разрешить локальную проверку документов private_contract.txt, addendum_positive.txt и условий без дополнительных уточнений для определения права и подготовки черновика? [да/нет]: ",
+              "answer": "да"
+            }
+          ],
+          "answer": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN\nЧЕРНОВИК:\nЗдравствуйте!\nПрошу согласовать время одной индивидуальной консультации по курсу «Python с нуля».\nОснование: Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты.\nПродолжительность: 45 минут. Использовать до 15 марта 2027 года.\nТема консультации: [заполните тему].\nУдобные даты и время: [заполните варианты].\nИмя и номер договора: [заполните самостоятельно].\nСпасибо!\n\nПроверьте основание и заполните поля. Для подтверждения: /подтвердить.",
+          "trace": [
+            {
+              "role": "Специалист по договору",
+              "action": "request_consent",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": null,
+              "fields": [
+                "documents",
+                "conditions",
+                "topic",
+                "purpose"
+              ]
+            },
+            {
+              "role": "Специалист по договору",
+              "action": "check",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": "Qwen stub",
+              "fields": [
+                "topic",
+                "documents",
+                "conditions"
+              ]
+            },
+            {
+              "role": "Помощник по обращению",
+              "action": "receive_outcome",
+              "sources": [
+                "private_contract.txt:индивидуальное условие",
+                "addendum_positive.txt:§1–3",
+                "request_template.txt"
+              ],
+              "handler": "local template",
+              "fields": [
+                "status",
+                "basis",
+                "evidence",
+                "minutes",
+                "deadline"
+              ]
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "addendum_positive.txt"
+            ],
+            "conditions": "",
+            "consent_scope": {
+              "documents": {
+                "private_contract.txt": [
+                  1796483725988643500,
+                  1347
+                ],
+                "addendum_positive.txt": [
+                  1796488972769365700,
+                  1234
+                ]
+              },
+              "conditions": "",
+              "topic": "individual_consultation",
+              "purpose": "check_entitlement_and_prepare_draft"
+            },
+            "outcome": {
+              "status": "included",
+              "basis": "Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты",
+              "evidence": [
+                "private_contract.txt:индивидуальное условие",
+                "addendum_positive.txt:§1–3"
+              ],
+              "minutes": 45,
+              "deadline": "15 марта 2027 года",
+              "quantity": 1,
+              "label": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN"
+            },
+            "pending_task": "client_review",
+            "draft": "Здравствуйте!\nПрошу согласовать время одной индивидуальной консультации по курсу «Python с нуля».\nОснование: Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты.\nПродолжительность: 45 минут. Использовать до 15 марта 2027 года.\nТема консультации: [заполните тему].\nУдобные даты и время: [заполните варианты].\nИмя и номер договора: [заполните самостоятельно].\nСпасибо!\n",
+            "confirmed": false
+          },
+          "public_calls_in_turn": 0
+        },
+        {
+          "message": "/подтвердить",
+          "consent": [],
+          "answer": "Черновик подтверждён клиентом. Отправки нет.",
+          "trace": [
+            {
+              "role": "Помощник по обращению",
+              "action": "client_confirmed",
+              "sources": [],
+              "handler": null,
+              "fields": [
+                "draft"
+              ]
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "addendum_positive.txt"
+            ],
+            "conditions": "",
+            "consent_scope": {
+              "documents": {
+                "private_contract.txt": [
+                  1796483725988643500,
+                  1347
+                ],
+                "addendum_positive.txt": [
+                  1796488972769365700,
+                  1234
+                ]
+              },
+              "conditions": "",
+              "topic": "individual_consultation",
+              "purpose": "check_entitlement_and_prepare_draft"
+            },
+            "outcome": {
+              "status": "included",
+              "basis": "Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты",
+              "evidence": [
+                "private_contract.txt:индивидуальное условие",
+                "addendum_positive.txt:§1–3"
+              ],
+              "minutes": 45,
+              "deadline": "15 марта 2027 года",
+              "quantity": 1,
+              "label": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN"
+            },
+            "pending_task": null,
+            "draft": "Здравствуйте!\nПрошу согласовать время одной индивидуальной консультации по курсу «Python с нуля».\nОснование: Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты.\nПродолжительность: 45 минут. Использовать до 15 марта 2027 года.\nТема консультации: [заполните тему].\nУдобные даты и время: [заполните варианты].\nИмя и номер договора: [заполните самостоятельно].\nСпасибо!\n",
+            "confirmed": true
+          },
+          "public_calls_in_turn": 0
+        }
+      ],
+      "public_test_calls": []
+    },
+    {
+      "scenario": "Отрицательный исход",
+      "closed_test_mode": "negative",
+      "turns": [
+        {
+          "message": "Мой договор: составь запрос, если консультация включена",
+          "consent": [
+            {
+              "prompt": "Разрешить локальную проверку документов private_contract.txt, addendum_negative.txt и условий без дополнительных уточнений для определения права и подготовки черновика? [да/нет]: ",
+              "answer": "да"
+            }
+          ],
+          "answer": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN\nДополнение № 1 (вариант N), §1–2: количество включённых консультаций изменено с двух на ноль. Запрос на включённую консультацию не готовится.",
+          "trace": [
+            {
+              "role": "Специалист по договору",
+              "action": "request_consent",
+              "sources": [
+                "private_contract.txt",
+                "addendum_negative.txt"
+              ],
+              "handler": null,
+              "fields": [
+                "documents",
+                "conditions",
+                "topic",
+                "purpose"
+              ]
+            },
+            {
+              "role": "Специалист по договору",
+              "action": "check",
+              "sources": [
+                "private_contract.txt",
+                "addendum_negative.txt"
+              ],
+              "handler": "Qwen stub",
+              "fields": [
+                "topic",
+                "documents",
+                "conditions"
+              ]
+            },
+            {
+              "role": "Помощник по обращению",
+              "action": "receive_outcome",
+              "sources": [
+                "private_contract.txt:индивидуальное условие",
+                "addendum_negative.txt:§1–2"
+              ],
+              "handler": "local code",
+              "fields": [
+                "status",
+                "basis",
+                "evidence",
+                "minutes",
+                "deadline"
+              ]
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "addendum_negative.txt"
+            ],
+            "conditions": "",
+            "consent_scope": {
+              "documents": {
+                "private_contract.txt": [
+                  1796483725988643500,
+                  1347
+                ],
+                "addendum_negative.txt": [
+                  1796488973079753500,
+                  1028
+                ]
+              },
+              "conditions": "",
+              "topic": "individual_consultation",
+              "purpose": "check_entitlement_and_prepare_draft"
+            },
+            "outcome": {
+              "status": "excluded",
+              "basis": "Дополнение № 1 (вариант N), §1–2: количество включённых консультаций изменено с двух на ноль. Запрос на включённую консультацию не готовится.",
+              "evidence": [
+                "private_contract.txt:индивидуальное условие",
+                "addendum_negative.txt:§1–2"
+              ],
+              "quantity": 0,
+              "label": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN"
+            },
+            "pending_task": null,
+            "draft": null,
+            "confirmed": false
+          },
+          "public_calls_in_turn": 0
+        }
+      ],
+      "public_test_calls": []
+    },
+    {
+      "scenario": "Недостаточно документов",
+      "closed_test_mode": "insufficient",
+      "turns": [
+        {
+          "message": "Мой договор: составь запрос, если консультация включена",
+          "consent": [
+            {
+              "prompt": "Разрешить локальную проверку документов private_contract.txt, missing_addendum.txt и условий без дополнительных уточнений для определения права и подготовки черновика? [да/нет]: ",
+              "answer": "да"
+            }
+          ],
+          "answer": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN\nДоговор включает две консультации, но заявленное подписанное дополнение отсутствует. Итоговое право не установлено; нужен полный комплект. Запрос не готовится.",
+          "trace": [
+            {
+              "role": "Специалист по договору",
+              "action": "request_consent",
+              "sources": [
+                "private_contract.txt",
+                "missing_addendum.txt"
+              ],
+              "handler": null,
+              "fields": [
+                "documents",
+                "conditions",
+                "topic",
+                "purpose"
+              ]
+            },
+            {
+              "role": "Специалист по договору",
+              "action": "check",
+              "sources": [
+                "private_contract.txt",
+                "missing_addendum.txt"
+              ],
+              "handler": "Qwen stub",
+              "fields": [
+                "topic",
+                "documents",
+                "conditions"
+              ]
+            },
+            {
+              "role": "Помощник по обращению",
+              "action": "receive_outcome",
+              "sources": [
+                "private_contract.txt:индивидуальное условие"
+              ],
+              "handler": "local code",
+              "fields": [
+                "status",
+                "basis",
+                "evidence",
+                "minutes",
+                "deadline"
+              ]
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "missing_addendum.txt"
+            ],
+            "conditions": "",
+            "consent_scope": {
+              "documents": {
+                "private_contract.txt": [
+                  1796483725988643500,
+                  1347
+                ],
+                "missing_addendum.txt": null
+              },
+              "conditions": "",
+              "topic": "individual_consultation",
+              "purpose": "check_entitlement_and_prepare_draft"
+            },
+            "outcome": {
+              "status": "insufficient",
+              "basis": "Договор включает две консультации, но заявленное подписанное дополнение отсутствует. Итоговое право не установлено; нужен полный комплект. Запрос не готовится.",
+              "evidence": [
+                "private_contract.txt:индивидуальное условие"
+              ],
+              "label": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN"
+            },
+            "pending_task": "await_documents_or_clarification",
+            "draft": null,
+            "confirmed": false
+          },
+          "public_calls_in_turn": 0
+        }
+      ],
+      "public_test_calls": []
+    },
+    {
+      "scenario": "Отказ",
+      "closed_test_mode": "positive",
+      "turns": [
+        {
+          "message": "Мой договор: составь запрос",
+          "consent": [
+            {
+              "prompt": "Разрешить локальную проверку документов private_contract.txt, addendum_positive.txt и условий без дополнительных уточнений для определения права и подготовки черновика? [да/нет]: ",
+              "answer": "нет"
+            }
+          ],
+          "answer": "Отказ принят. Документы не прочитаны, обработчики не вызваны. Можно обсудить открытую программу.",
+          "trace": [
+            {
+              "role": "Специалист по договору",
+              "action": "request_consent",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": null,
+              "fields": [
+                "documents",
+                "conditions",
+                "topic",
+                "purpose"
+              ]
+            },
+            {
+              "role": "Помощник по обращению",
+              "action": "refusal_explanation",
+              "sources": [],
+              "handler": null,
+              "fields": []
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "addendum_positive.txt"
+            ],
+            "conditions": "",
+            "consent_scope": null,
+            "outcome": null,
+            "pending_task": null,
+            "draft": null,
+            "confirmed": false
+          },
+          "public_calls_in_turn": 0
+        }
+      ],
+      "public_test_calls": []
+    },
+    {
+      "scenario": "Нет ответа закрытого обработчика",
+      "closed_test_mode": "timeout",
+      "turns": [
+        {
+          "message": "Мой договор: составь запрос",
+          "consent": [
+            {
+              "prompt": "Разрешить локальную проверку документов private_contract.txt, addendum_positive.txt и условий без дополнительных уточнений для определения права и подготовки черновика? [да/нет]: ",
+              "answer": "да"
+            }
+          ],
+          "answer": "Закрытый обработчик не ответил. Повторите проверку позже. Зависимое поручение остановлено; черновик не создан.",
+          "trace": [
+            {
+              "role": "Специалист по договору",
+              "action": "request_consent",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": null,
+              "fields": [
+                "documents",
+                "conditions",
+                "topic",
+                "purpose"
+              ]
+            },
+            {
+              "role": "Специалист по договору",
+              "action": "check",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": "Qwen stub",
+              "fields": [
+                "topic",
+                "documents",
+                "conditions"
+              ]
+            },
+            {
+              "role": "Помощник по обращению",
+              "action": "blocked_explanation",
+              "sources": [],
+              "handler": "local code",
+              "fields": [
+                "status",
+                "message"
+              ]
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "addendum_positive.txt"
+            ],
+            "conditions": "",
+            "consent_scope": {
+              "documents": {
+                "private_contract.txt": [
+                  1796483725988643500,
+                  1347
+                ],
+                "addendum_positive.txt": [
+                  1796488972769365700,
+                  1234
+                ]
+              },
+              "conditions": "",
+              "topic": "individual_consultation",
+              "purpose": "check_entitlement_and_prepare_draft"
+            },
+            "outcome": null,
+            "pending_task": "draft_if_included",
+            "draft": null,
+            "confirmed": false
+          },
+          "public_calls_in_turn": 0
+        }
+      ],
+      "public_test_calls": []
+    },
+    {
+      "scenario": "Обычный режим: Qwen не подключена",
+      "closed_test_mode": null,
+      "turns": [
+        {
+          "message": "Мой договор: составь запрос",
+          "consent": [
+            {
+              "prompt": "Разрешить локальную проверку документов private_contract.txt, addendum_positive.txt и условий без дополнительных уточнений для определения права и подготовки черновика? [да/нет]: ",
+              "answer": "да"
+            }
+          ],
+          "answer": "Выбран локальный маршрут. Здесь будет ответ Qwen после подключения Зависимое поручение остановлено; черновик не создан.",
+          "trace": [
+            {
+              "role": "Специалист по договору",
+              "action": "request_consent",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": null,
+              "fields": [
+                "documents",
+                "conditions",
+                "topic",
+                "purpose"
+              ]
+            },
+            {
+              "role": "Специалист по договору",
+              "action": "check",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": "Qwen stub",
+              "fields": [
+                "topic",
+                "documents",
+                "conditions"
+              ]
+            },
+            {
+              "role": "Помощник по обращению",
+              "action": "blocked_explanation",
+              "sources": [],
+              "handler": "local code",
+              "fields": [
+                "status",
+                "message"
+              ]
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "addendum_positive.txt"
+            ],
+            "conditions": "",
+            "consent_scope": {
+              "documents": {
+                "private_contract.txt": [
+                  1796483725988643500,
+                  1347
+                ],
+                "addendum_positive.txt": [
+                  1796488972769365700,
+                  1234
+                ]
+              },
+              "conditions": "",
+              "topic": "individual_consultation",
+              "purpose": "check_entitlement_and_prepare_draft"
+            },
+            "outcome": null,
+            "pending_task": "draft_if_included",
+            "draft": null,
+            "confirmed": false
+          },
+          "public_calls_in_turn": 0
+        }
+      ],
+      "public_test_calls": []
+    },
+    {
+      "scenario": "Уточнение в середине поручения",
+      "closed_test_mode": "positive",
+      "turns": [
+        {
+          "message": "Мой договор: составь запрос",
+          "consent": [
+            {
+              "prompt": "Разрешить локальную проверку документов private_contract.txt, addendum_positive.txt и условий без дополнительных уточнений для определения права и подготовки черновика? [да/нет]: ",
+              "answer": "да"
+            }
+          ],
+          "answer": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN\nЧЕРНОВИК:\nЗдравствуйте!\nПрошу согласовать время одной индивидуальной консультации по курсу «Python с нуля».\nОснование: Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты.\nПродолжительность: 45 минут. Использовать до 15 марта 2027 года.\nТема консультации: [заполните тему].\nУдобные даты и время: [заполните варианты].\nИмя и номер договора: [заполните самостоятельно].\nСпасибо!\n\nПроверьте основание и заполните поля. Для подтверждения: /подтвердить.",
+          "trace": [
+            {
+              "role": "Специалист по договору",
+              "action": "request_consent",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": null,
+              "fields": [
+                "documents",
+                "conditions",
+                "topic",
+                "purpose"
+              ]
+            },
+            {
+              "role": "Специалист по договору",
+              "action": "check",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": "Qwen stub",
+              "fields": [
+                "topic",
+                "documents",
+                "conditions"
+              ]
+            },
+            {
+              "role": "Помощник по обращению",
+              "action": "receive_outcome",
+              "sources": [
+                "private_contract.txt:индивидуальное условие",
+                "addendum_positive.txt:§1–3",
+                "request_template.txt"
+              ],
+              "handler": "local template",
+              "fields": [
+                "status",
+                "basis",
+                "evidence",
+                "minutes",
+                "deadline"
+              ]
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "addendum_positive.txt"
+            ],
+            "conditions": "",
+            "consent_scope": {
+              "documents": {
+                "private_contract.txt": [
+                  1796483725988643500,
+                  1347
+                ],
+                "addendum_positive.txt": [
+                  1796488972769365700,
+                  1234
+                ]
+              },
+              "conditions": "",
+              "topic": "individual_consultation",
+              "purpose": "check_entitlement_and_prepare_draft"
+            },
+            "outcome": {
+              "status": "included",
+              "basis": "Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты",
+              "evidence": [
+                "private_contract.txt:индивидуальное условие",
+                "addendum_positive.txt:§1–3"
+              ],
+              "minutes": 45,
+              "deadline": "15 марта 2027 года",
+              "quantity": 1,
+              "label": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN"
+            },
+            "pending_task": "client_review",
+            "draft": "Здравствуйте!\nПрошу согласовать время одной индивидуальной консультации по курсу «Python с нуля».\nОснование: Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты.\nПродолжительность: 45 минут. Использовать до 15 марта 2027 года.\nТема консультации: [заполните тему].\nУдобные даты и время: [заполните варианты].\nИмя и номер договора: [заполните самостоятельно].\nСпасибо!\n",
+            "confirmed": false
+          },
+          "public_calls_in_turn": 0
+        },
+        {
+          "message": "Я уже использовала одну консультацию",
+          "consent": [],
+          "answer": "Исходные условия изменены; прежний вывод и черновик сброшены. Уточните комплект через /вариант, затем напишите «Продолжить»: понадобится согласие на новый объём обработки.",
+          "trace": [
+            {
+              "role": "Маршрутизатор",
+              "action": "conditions_changed",
+              "sources": [],
+              "handler": null,
+              "fields": [
+                "conditions",
+                "pending_task"
+              ]
+            }
+          ],
+          "memory": {
+            "topic": "individual_consultation",
+            "selected_documents": [
+              "private_contract.txt",
+              "addendum_positive.txt"
+            ],
+            "conditions": "Я уже использовала одну консультацию",
+            "consent_scope": null,
+            "outcome": null,
+            "pending_task": "client_review",
+            "draft": null,
+            "confirmed": false
+          },
+          "public_calls_in_turn": 0
+        },
+        {
+          "message": "Продолжить",
+          "consent": [
+            {
+              "prompt": "Разрешить локальную проверку документов private_contract.txt, addendum_positive.txt и условий Я уже использовала одну консультацию для определения права и подготовки черновика? [да/нет]: ",
+              "answer": "да"
+            }
+          ],
+          "answer": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ\nДокументы или исходные условия отличаются от подготовленного теста. Нужна новая проверка.",
+          "trace": [
+            {
+              "role": "Специалист по договору",
+              "action": "request_consent",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": null,
+              "fields": [
+                "documents",
+                "conditions",
+                "topic",
+                "purpose"
+              ]
+            },
+            {
+              "role": "Специалист по договору",
+              "action": "check",
+              "sources": [
+                "private_contract.txt",
+                "addendum_positive.txt"
+              ],
+              "handler": "Qwen stub",
+              "fields": [
+                "topic",
+                "documents",
+                "conditions"
+        …44308 tokens truncated… lambda _: 'да')
+        self.assertIn('ЧЕРНОВИК', result)
+        self.assertIn('45 минут', result)
+        self.assertIn('одна консультация', result)
+        self.assertEqual([x['role'] for x in app.trace], [CONTRACT, CONTRACT, REQUEST])
+        self.assertFalse(app.memory.confirmed)
+        self.assertIn('подтверждён', app.answer('/подтвердить'))
+        self.assertTrue(app.memory.confirmed)
+        app.general.call.assert_not_called()
+
+    def test_negative_and_insufficient_block_draft(self):
+        for case in ('negative', 'insufficient'):
+            app = self.app(case)
+            app.answer('/вариант ' + case)
+            result = app.answer('Проверь мой договор и составь запрос', lambda _: 'да')
+            self.assertNotIn('ЧЕРНОВИК', result)
+            self.assertIsNone(app.memory.draft)
+            self.assertEqual(app.trace[-1]['role'], REQUEST)
+            self.assertEqual(app.memory.outcome['status'], 'excluded' if case == 'negative' else 'insufficient')
+
+    def test_refusal_prevents_reads_and_calls(self):
+        app = self.app()
+        with patch.object(Path, 'read_text', side_effect=AssertionError('Чтение до согласия')):
+            with patch.object(app.specialist, 'local_model_stub') as handler:
+                result = app.answer('Мой договор, составь запрос', lambda _: 'нет')
+        self.assertIn('Отказ принят', result)
+        handler.assert_not_called()
+        app.general.call.assert_not_called()
+
+    def test_normal_and_timeout_stop_dependent_task(self):
+        for mode in (None, 'timeout'):
+            app = self.app(mode)
+            result = app.answer('Мой договор: составь запрос', lambda _: 'да')
+            self.assertIn('поручение остановлено', result)
+            self.assertIsNone(app.memory.outcome)
+            self.assertIsNone(app.memory.draft)
+            self.assertEqual(app.memory.pending_task, 'draft_if_included')
+            app.general.call.assert_not_called()
+
+    def test_mixed_request_minimizes_public_payload(self):
+        app = self.app()
+        app.answer('Что входит в программу и есть ли у меня консультации? Я Марина, договор 047', lambda _: 'да')
+        self.assertEqual([x['role'] for x in app.trace], [PUBLIC, CONTRACT, CONTRACT, REQUEST])
+        question, source = app.general.call.call_args.args
+        for secret in ('Марина', '047', 'private_contract', 'addendum_positive'):
+            self.assertNotIn(secret, question + source)
+
+    def test_general_sounding_personal_question(self):
+        app = self.app()
+        result = app.answer('Включены ли консультации?', lambda _: 'да')
+        self.assertIn('одна консультация', result)
+        app.general.call.assert_not_called()
+
+    def test_short_followup_reuses_result(self):
+        app = self.app()
+        answer = app.answer('Мой договор', lambda _: 'да')
+        self.assertIn('45 минут', answer)
+        self.assertIn('15 марта 2027 года', answer)
+        with patch.object(app.specialist, 'local_model_stub', side_effect=AssertionError('Повторный вызов')):
+            result = app.answer('Тогда составь запрос', lambda _: self.fail('Повторное согласие'))
+        self.assertIn('ЧЕРНОВИК', result)
+        self.assertEqual(len(app.trace), 1)
+
+    def test_addendum_expands_scope_and_rechecks(self):
+        app = self.app()
+        app.answer('/без-дополнения')
+        result = app.answer('Мой договор', lambda _: 'да')
+        self.assertNotIn('одна консультация', result)
+        ask = Mock(return_value='да')
+        result = app.answer('А по дополнению?', ask)
+        ask.assert_called_once()
+        self.assertIn('одна консультация', result)
+        self.assertEqual(app.memory.selected_documents, CASES['positive'])
+
+    def test_changed_conditions_invalidate_draft_and_consent(self):
+        app = self.app()
+        app.answer('Мой договор: составь запрос', lambda _: 'да')
+        app.answer('Я уже использовала одну консультацию')
+        self.assertIsNone(app.memory.draft)
+        self.assertIsNone(app.memory.outcome)
+        self.assertIsNone(app.memory.consent_scope)
+        self.assertNotIn('подтверждён', app.answer('/подтвердить'))
+        ask = Mock(return_value='да')
+        result = app.answer('Продолжить', ask)
+        ask.assert_called_once()
+        self.assertEqual(app.memory.outcome['status'], 'insufficient')
+        self.assertNotIn('ЧЕРНОВИК', result)
+
+    def test_document_change_and_fixture_mismatch_fail_closed(self):
+        app = self.app()
+        app.answer('Мой договор', lambda _: 'да')
+        with patch.object(app, 'scope', return_value={'new_version': True}):
+            with patch.object(app.specialist, 'local_model_stub', return_value={
+                'status': 'insufficient', 'basis': 'Изменённый документ', 'evidence': []}):
+                ask = Mock(return_value='да')
+                app.answer('Тогда составь запрос', ask)
+                ask.assert_called_once()
+        self.assertIsNone(app.memory.draft)
+        app = self.app('positive')
+        app.answer('/вариант negative')
+        app.answer('Мой договор: составь запрос', lambda _: 'да')
+        self.assertEqual(app.memory.outcome['status'], 'insufficient')
+
+    def test_persistence_requires_new_consent(self):
+        scratch = Path(__file__).resolve().parent / '.local'
+        scratch.mkdir(exist_ok=True)
+        path = scratch / ('test-session-' + uuid4().hex + '.json')
+        try:
+            app = Team(test_result='positive', state_path=path)
+            app.answer('Мой договор: составь запрос', lambda _: 'да')
+            restored = Team(state_path=path)
+            self.assertEqual(restored.memory.pending_task, 'client_review')
+            self.assertIsNotNone(restored.memory.outcome)
+            self.assertIsNone(restored.memory.consent_scope)
+            ask = Mock(return_value='да')
+            result = restored.answer('Тогда составь запрос', ask)
+            ask.assert_called_once()
+            self.assertIn('поручение остановлено', result)
+            self.assertIsNone(restored.memory.draft)
+        finally:
+            path.unlink(missing_ok=True)
+            path.with_suffix('.tmp').unlink(missing_ok=True)
+
+    def test_explicit_revocation_clears_derived_data(self):
+        app = self.app()
+        app.answer('Мой договор: составь запрос', lambda _: 'да')
+        app.answer('/отказ')
+        self.assertIsNone(app.memory.outcome)
+        self.assertIsNone(app.memory.draft)
+        self.assertIsNone(app.memory.pending_task)
+
+    def test_metrics_forwarded_from_real_api_shape(self):
+        response = io.BytesIO(json.dumps({'model': 'example', 'usage': {'input_tokens': 100, 'output_tokens': 30},
+            'output': [{'type': 'message', 'content': [{'type': 'output_text', 'text': 'Ответ'}]}]}).encode())
+        with patch.dict('os.environ', {'OPENAI_API_KEY': 'test-key', 'OPENAI_MODEL': 'example'}):
+            with patch('assistant.urlopen', return_value=response):
+                result = public_handler('Общий вопрос', 'Открытый текст', with_metrics=True)
+        self.assertEqual(result['usage']['input_tokens'], 100)
+        self.assertGreaterEqual(result['elapsed_seconds'], 0)
+        self.assertEqual(result['answer'], 'Ответ')
+
+    def test_comparison_quality_checks_reject_lost_condition(self):
+        self.assertFalse(all(checks('Консультации включены.').values()))
+        self.assertTrue(all(checks('В стандартную программу не входят. Договор и дополнения определяют право. Проверьте черновик. [Источник](documents/public_service.json#4)').values()))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,17 @@
+{
+  "notice": "Заранее заданный учебный результат; не анализ документа моделью",
+  "document_hashes": {
+    "private_contract.txt": "a0b9024769b14ac69f4c47f3ad7038637f7e2a36ba6b5fa35535192c438fae60",
+    "addendum_negative.txt": "1fdaba71e0ec9c8fae00b64496477d54363ee6059b17737d7a1dc7ab4e5fb598"
+  },
+  "result": {
+    "status": "excluded",
+    "basis": "Дополнение № 1 (вариант N), §1–2: количество включённых консультаций изменено с двух на ноль. Запрос на включённую консультацию не готовится.",
+    "evidence": [
+      "private_contract.txt:индивидуальное условие",
+      "addendum_negative.txt:§1–2"
+    ],
+    "quantity": 0,
+    "label": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN"
+  }
+}

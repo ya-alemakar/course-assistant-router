@@ -1,0 +1,19 @@
+{
+  "notice": "Заранее заданный учебный результат; не анализ документа моделью",
+  "document_hashes": {
+    "private_contract.txt": "a0b9024769b14ac69f4c47f3ad7038637f7e2a36ba6b5fa35535192c438fae60",
+    "addendum_positive.txt": "953d733fcf78796ec303a664806ff3418b5a84f3851503eb7bbf329f5594fdfe"
+  },
+  "result": {
+    "status": "included",
+    "basis": "Договор УЦ-2026-047, индивидуальное условие; дополнение № 1 (вариант P), §1–3: включена одна консультация без доплаты",
+    "evidence": [
+      "private_contract.txt:индивидуальное условие",
+      "addendum_positive.txt:§1–3"
+    ],
+    "minutes": 45,
+    "deadline": "15 марта 2027 года",
+    "quantity": 1,
+    "label": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ — НЕ ВЫВОД QWEN"
+  }
+}
